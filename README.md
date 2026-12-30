@@ -6,6 +6,9 @@ Infraestructura de ZIARON Technologies en Azure, escrita como código en **Bicep
 El plan completo, las decisiones y la convención de nombres están en
 [`ziaron-foundation/08-infrastructure/PLAN-DESPLIEGUE-AZURE.md`](https://github.com/ZIARON-Technologies/ziaron-foundation/blob/main/08-infrastructure/PLAN-DESPLIEGUE-AZURE.md).
 
+Cambios por pull request según el [flujo de Git](https://github.com/ZIARON-Technologies/ziaron-foundation/blob/main/07-engineering/FLUJO-GIT.md)
+de ZIARON.
+
 ## Estructura
 
 ```
