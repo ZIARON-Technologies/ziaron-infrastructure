@@ -16,6 +16,8 @@ bicep/
   platform/     plataforma de cada ambiente (lo que comparten todos los productos)
   modules/      piezas reutilizables (Log Analytics, entorno de Container Apps, registro de imágenes…)
   parameters/   valores por ambiente y producto (platform.dev, isp.dev, …)
+github/
+  rulesets/     reglas de GitHub que se importan en cada repositorio de ZIARON
 ```
 
 ## Convención
@@ -49,3 +51,14 @@ Volver a ejecutarlo es seguro: Bicep deja cada recurso como lo describe el códi
 | `rg-zrn-compartido` | Registro de imágenes `crzrn` (Basic), compartido por todos los ambientes | ~US$5 al mes |
 | `rg-zrn-plataforma-<amb>` | Log Analytics `log-zrn-<amb>` (30 días, límite diario 0.5 GB en dev) | Por GB ingerido; casi cero sin apps |
 | `rg-zrn-plataforma-<amb>` | Entorno de Container Apps `cae-zrn-<amb>` (perfil de consumo) | Cero sin apps encendidas |
+
+Más adelante, en el mismo grupo `rg-zrn-plataforma-<amb>`, irá el servidor de Azure SQL del ambiente (`sql-zrn-<amb>`)
+con las bases de cada producto (decisión 26 de ZIARON Foundation).
+
+## Reglas de GitHub
+
+Cada repositorio de ZIARON protege `main` y `develop` con el ruleset
+[`github/rulesets/proteger-ramas-principales.json`](github/rulesets/proteger-ramas-principales.json): no se pueden
+borrar ni reescribir, y todo cambio entra por pull request (squash hacia `develop`, merge commit hacia `main`). Se
+importa en **Settings → Rules → Rulesets → New ruleset → Import a ruleset**. En repositorios privados GitHub solo lo
+hace cumplir con el plan GitHub Team; mientras tanto, es un acuerdo del equipo.
